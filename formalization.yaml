@@ -1,0 +1,125 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "An Erdős–Szekeres-Type Result on Permutation Patterns"
+  description: >-
+    Lean 4 formalization of Van Nimwegen (arXiv:2610.28305): growth rate two for pairs of
+    almost-monotone permutation patterns (Theorems 1.1 and 1.2, equal and unequal lengths),
+    the exact count and limit for Av_n(132, 231) = 2^(n-1) (Lemma 2.2), a direct injective
+    proof of the polynomial upper bound for Av_n(132, k...21) (Lemma 2.1), the finite
+    Erdős–Szekeres vanishing bound, and the finite step-up inequality of Section 3.
+  authors: ["Eonwoo Yoo (yooeonwoo)"]
+  responsible_maintainers: ["Eonwoo Yoo (yooeonwoo)"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05A05", "05A16"]
+
+sources:
+  - title: "An Erdős–Szekeres-Type Result on Permutation Patterns"
+    authors: ["Nicholas Van Nimwegen"]
+    id: "arxiv:2610.28305"
+    type: "paper"
+    location: "Sections 1–3; https://arxiv.org/abs/2610.28305"
+    relationship: "formalizes"
+    note: "Mathematical source supplied as Rev_Paper_01_V_01.tex."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Theorems 1.1 and 1.2, the polynomial upper bound in Lemma 2.1, the exact count and limit
+    of Lemma 2.2, the finite Erdős–Szekeres bound at (k-1)^2 + 1, and the finite step-up
+    inequality in the proof of Theorem 3.2 are proved unconditionally from the definitions in
+    Lean. Vatter's external rationality theorem and the full generating-function and asymptotic
+    claims of Section 3 are outside this scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "PermErdosSzekeres.av_132_231_eq_two_pow"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "PermErdosSzekeres.reifegerste_poly_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "PermErdosSzekeres.erdos_szekeres_av_zero"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "PermErdosSzekeres.growth_rate_sigma_rev"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "PermErdosSzekeres.growth_rate_sigma_tau"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "PermErdosSzekeres.step_up_subexponential"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["gpt-6.2-astra"]
+      framework: "Codex inside Orca"
+      tool_setup: "Lean 4.35.0-rc2, Mathlib v4.35.0-rc2, leanchecker, and Palomar Comparator (Lean, NanoDa, con-ron)."
+      prompting_notes: "The specification supplied the paper LaTeX source, target theorem interfaces, and Palomar verification requirements."
+
+fidelity:
+  divergences: >-
+    Lemma 2.1 is formalized via its polynomial upper bound using an injective encoding by the
+    positions and values of left-to-right minima rather than the exact Narayana-sum identity.
+    The finite Erdős–Szekeres threshold is (k-1)^2 + 1. For the main upper bound, the counting
+    injection uses the actual rank-defined parts of an avoider and records their separating
+    position explicitly. Section 3 contributes the step-up inequality for every n including
+    zero. Vatter's rationality theorem (Theorem 3.1) and the full asymptotic equivalences in
+    Theorem 3.2 are not formalized.
+
+review:
+  status: "self-assessed"
+  notes: >-
+    Verified mechanically by the Lean 4 kernel, leanchecker, standard-axiom audit, and Palomar
+    Comparator (Lean, NanoDa, and con-ron kernels) with empty definition_names.
+
+alignment:
+  namespace: "PermErdosSzekeres"
+  statements:
+    - source: "Lemma 2.2"
+      lean: "PermErdosSzekeres.av_132_231_eq_two_pow"
+      module: "Solution"
+      status: "proved"
+    - source: "Lemma 2.1 (polynomial upper bound)"
+      lean: "PermErdosSzekeres.reifegerste_poly_bound"
+      module: "Solution"
+      status: "proved"
+    - source: "Section 1 (finite Erdős–Szekeres theorem)"
+      lean: "PermErdosSzekeres.erdos_szekeres_av_zero"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 1.1"
+      lean: "PermErdosSzekeres.growth_rate_sigma_rev"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 1.2"
+      lean: "PermErdosSzekeres.growth_rate_sigma_tau"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 3.2 (step-up inequality)"
+      lean: "PermErdosSzekeres.step_up_subexponential"
+      module: "Solution"
+      status: "proved"

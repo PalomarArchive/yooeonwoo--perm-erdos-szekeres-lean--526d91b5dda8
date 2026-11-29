@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PermErdosSzekeres.av_132_231_eq_two_pow",
+    "PermErdosSzekeres.reifegerste_poly_bound",
+    "PermErdosSzekeres.erdos_szekeres_av_zero",
+    "PermErdosSzekeres.growth_rate_sigma_rev",
+    "PermErdosSzekeres.growth_rate_sigma_tau",
+    "PermErdosSzekeres.step_up_subexponential"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
